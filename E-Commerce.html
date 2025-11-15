@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-Commerce Portal</title>
+    <link rel="stylesheet" href="Project.css" />
+  </head>
+
+  <body>
+    <header>
+      <nav>
+        <a href="#" onclick="showPage('home')">Home</a>
+        <a href="#" onclick="showPage('products')">Product Items</a>
+        <a href="#" onclick="showPage('orders')">Orders</a>
+        <a href="#" onclick="showPage('wishlist')">Wishlist</a>
+        <a href="#" onclick="showPage('reviews')">Reviews</a>
+        <a href="#" onclick="showPage('support')">Customer Care</a>
+        <a href="#" onclick="showPage('report')">Report</a>
+        <a href="#" onclick="showPage('about')">About Us</a>
+        <a href="#" onclick="showPage('contact')">Contact Us</a>
+        <a href="#" onclick="showPage('login')">Login</a>
+        <a href="#" onclick="showPage('register')">Register</a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <!-- HOME PAGE -->
+      <section id="home" class="page">
+        <div class="home-banner">
+          <h1 class="title-animate">Welcome to the ZentroMart</h1>
+          <p class="subtitle">Your one-stop online shopping destination.</p>
+          <button class="shop-btn" onclick="showPage('products')">
+            Start Shopping
+          </button>
+        </div>
+
+        <h2 class="featured-title">✨ Featured Categories</h2>
+
+        <div class="featured-grid">
+          <div class="feature-card">📱 Mobiles</div>
+          <div class="feature-card">💻 Laptops</div>
+          <div class="feature-card">🎧 Accessories</div>
+          <div class="feature-card">📺 Electronics</div>
+        </div>
+      </section>
+
+      <!-- PRODUCT PAGE -->
+      <section id="products" class="page hidden">
+        <h2>Product Items</h2>
+
+        <div class="product-grid">
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8"
+              alt="Laptop"
+            />
+            <h3>Laptop</h3>
+            <p class="price">₹499,999</p>
+            <button onclick="addOrder('Laptop')">Buy</button>
+            <button class="wish" onclick="addWishlist('Laptop')">
+              Wishlist
+            </button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://dlcdnwebimgs.asus.com/gain/4BB18AEF-347E-4DB6-B78C-C0FFE1F20385/w750/h470/fwebp"
+              alt="Headphones"
+            />
+            <h3>Headphones</h3>
+            <p class="price">₹24,499</p>
+            <button onclick="addOrder('Headphones')">Buy</button>
+            <button class="wish" onclick="addWishlist('Headphones')">
+              Wishlist
+            </button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://m.media-amazon.com/images/I/71P85R392uL._AC_UF894,1000_QL80_.jpg"
+              alt="Smartphone"
+            />
+            <h3>Smartphone</h3>
+            <p class="price">₹149,999</p>
+            <button onclick="addOrder('Smartphone')">Buy</button>
+            <button class="wish" onclick="addWishlist('Smartphone')">
+              Wishlist
+            </button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://www.corseca.in/cdn/shop/files/6_95587271-5b56-47e9-bb0f-0a1f8263dc79.jpg?v=1700823367"
+              alt="Smartwatch"
+            />
+            <h3>Smartwatch</h3>
+            <p class="price">₹34,999</p>
+            <button onclick="addOrder('Smartwatch')">Buy</button>
+            <button class="wish" onclick="addWishlist('Smartwatch')">
+              Wishlist
+            </button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://i.pinimg.com/736x/e7/5d/db/e75ddbda351d44e24b6b8099fa200aad.jpg"
+              alt="Camera"
+            />
+            <h3>DSLR Camera</h3>
+            <p class="price">₹49,999</p>
+            <button onclick="addOrder('Camera')">Buy</button>
+            <button class="wish" onclick="addWishlist('Camera')">
+              Wishlist
+            </button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://nandilathgmart.com/wp-content/uploads/2024/07/IMPEX-32-HD.jpg"
+              alt="TV"
+            />
+            <h3>LED TV</h3>
+            <p class="price">₹89,999</p>
+            <button onclick="addOrder('LED TV')">Buy</button>
+            <button class="wish" onclick="addWishlist('LED TV')">
+              Wishlist
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ORDERS -->
+      <section id="orders" class="page hidden">
+        <h2>Your Orders</h2>
+        <div id="orderList"></div>
+      </section>
+
+      <!-- WISHLIST -->
+      <section id="wishlist" class="page hidden">
+        <h2>Your Wishlist</h2>
+        <div id="wishlistItems"></div>
+      </section>
+
+      <!-- REVIEWS -->
+      <section id="reviews" class="page hidden">
+        <h2>Comments & Reviews</h2>
+        <textarea id="reviewText" placeholder="Write your review..."></textarea>
+        <button onclick="submitReview()">Submit Review</button>
+        <div id="reviewList"></div>
+      </section>
+
+      <!-- CUSTOMER CARE -->
+      <section id="support" class="page hidden">
+        <h2>Customer Care</h2>
+        <input id="supportName" type="text" placeholder="Enter your name" />
+        <input id="supportEmail" type="email" placeholder="Enter your email" />
+        <textarea id="supportMsg" placeholder="Enter your message"></textarea>
+        <button onclick="submitSupport()">Submit</button>
+      </section>
+
+      <!-- REPORT -->
+      <section id="report" class="page hidden">
+        <h2>Report an Issue</h2>
+        <textarea
+          id="reportDetails"
+          placeholder="Describe the issue"
+        ></textarea>
+        <button onclick="submitReport()">Submit Report</button>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="page hidden">
+        <h2>About Us</h2>
+        <p>
+          Welcome to ZentroMart, your trusted online shopping destination! We
+          are committed to offering high-quality products at affordable prices
+          while ensuring a smooth, secure, and enjoyable shopping experience for
+          every customer. Founded with the vision to make online shopping easier
+          and more convenient, TrendKart provides a wide range of items—from
+          electronics and accessories to fashion, home products, and more. Our
+          mission is simple:<br /><br />
+          ✔ Deliver quality products<br /><br />
+          ✔ Ensure fast and reliable service<br /><br />
+          ✔ Provide hassle-free customer support<br /><br />
+          ✔ Make online shopping enjoyable for everyone Thank you for choosing
+          ZentroMart.<br /><br />
+          Happy Shopping!
+        </p>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="page hidden">
+        <h2>Contact Us</h2>
+        <p>Email: support@ZentroMart.com</p>
+        <p>Phone: 9876543210</p>
+      </section>
+
+      <!-- LOGIN -->
+      <section id="login" class="page hidden">
+        <h2>Login</h2>
+        <input id="loginEmail" type="email" placeholder="Enter your email" />
+        <input
+          id="loginPassword"
+          type="password"
+          placeholder="Enter your password"
+        />
+        <button onclick="loginUser()">Login</button>
+      </section>
+
+      <!-- REGISTER -->
+      <section id="register" class="page hidden">
+        <h2>Register</h2>
+        <input id="regName" type="text" placeholder="Full Name" />
+        <input id="regEmail" type="email" placeholder="Email" />
+        <input id="regPass" type="password" placeholder="Password" />
+        <input id="regConfirm" type="password" placeholder="Confirm Password" />
+        <button onclick="registerUser()">Register</button>
+      </section>
+    </div>
+
+    <script src="Script.js"></script>
+  </body>
+</html>
